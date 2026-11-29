@@ -1,0 +1,37 @@
+model,train_rows,fit_seconds,val_WAPE,inference_seconds_val,size_MB,source
+AdaBoost,50000,277.67,0.2627197642986447,0.9,3.611,
+AdaBoost,100000,543.57,0.2636054638884291,0.49,5.564,
+AdaBoost,200000,896.71,0.2660613942155555,0.42,5.791,
+AdaBoost,248439,,0.2686815466400256,,,"tuning run (full training window), other hardware: time not shown"
+Decision Tree,50000,9.94,0.2855948301872131,0.02,0.013,
+Decision Tree,100000,17.57,0.2770887768757857,0.01,0.023,
+Decision Tree,200000,52.57,0.2739586883479774,0.01,0.038,
+Decision Tree,248439,104.4,0.2738392305888803,,,tuning run (full training window)
+Gradient Boosting,50000,750.88,0.2493172510343056,0.24,1.293,
+Gradient Boosting,100000,1400.45,0.241679768616478,0.22,1.438,
+Gradient Boosting,200000,2736.74,0.2388789933484767,0.22,1.623,
+Gradient Boosting,248439,,0.2344608413017659,,,"tuning run (full training window), other hardware: time not shown"
+LASSO regression,50000,0.8,0.2659817808587841,0.16,0.011,
+LASSO regression,100000,2.3,0.2653418937465446,0.23,0.011,
+LASSO regression,200000,6.26,0.2649347736018461,0.32,0.011,
+LASSO regression,248439,4.6,0.2645709880806381,,,tuning run (full training window)
+Linear regression (no PCA),50000,1.45,0.3135030437714461,0.23,0.012,
+Linear regression (no PCA),100000,2.87,0.3045329562095965,0.27,0.012,
+Linear regression (no PCA),200000,4.42,0.3158479067275212,0.18,0.012,
+Linear regression (no PCA),248439,7.5,0.3154846736840502,,,tuning run (full training window)
+PCA + Linear regression,50000,1.65,0.2727033711052612,0.25,0.113,
+PCA + Linear regression,100000,3.93,0.2746445054011828,0.29,0.113,
+PCA + Linear regression,200000,9.28,0.2749673804760865,0.31,0.115,
+PCA + Linear regression,248439,12.2,0.2749232533572293,,,tuning run (full training window)
+Random Forest,50000,88.62,0.2577676941968568,0.21,32.643,
+Random Forest,100000,234.26,0.2529535675676518,0.26,64.725,
+Random Forest,200000,368.02,0.2520690578257175,0.25,128.062,
+Random Forest,248439,623.0,0.2535425452095333,,,tuning run (full training window)
+Ridge regression,50000,1.07,0.2713125965779985,0.25,0.011,
+Ridge regression,100000,2.24,0.2660624334224736,0.21,0.011,
+Ridge regression,200000,5.22,0.2652538751175229,0.23,0.011,
+Ridge regression,248439,5.5,0.2655964797060821,,,tuning run (full training window)
+XGBoost,50000,63.68,0.2427689356022772,0.68,5.744,
+XGBoost,100000,115.32,0.2391935960216651,0.92,6.44,
+XGBoost,200000,91.47,0.234287847511549,0.33,7.053,
+XGBoost,248439,,0.2346918027970365,,,"tuning run (full training window), other hardware: time not shown"

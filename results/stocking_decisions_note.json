@@ -1,0 +1,6 @@
+{
+  "model_selected_on_validation": "Gradient Boosting",
+  "multiplier_m": 1.122685671888888,
+  "c_under": 2.0,
+  "c_over": 1.0
+}

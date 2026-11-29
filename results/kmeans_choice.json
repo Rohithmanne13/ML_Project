@@ -1,0 +1,17 @@
+{
+  "k": 2,
+  "features": [
+    "log_mean_sales",
+    "cv",
+    "zero_share",
+    "discount_share",
+    "listed_share",
+    "weekday_0",
+    "weekday_1",
+    "weekday_2",
+    "weekday_3",
+    "weekday_4",
+    "weekday_5",
+    "weekday_6"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "best_model": "XGBoost",
+  "n_rows": 39940,
+  "n_series": 338,
+  "concentration": {
+    "top_1pct_series_share_of_abs_error": 0.11399218440055847,
+    "top_5pct_series_share_of_abs_error": 0.33075150847435,
+    "top_10pct_series_share_of_abs_error": 0.4651319682598114,
+    "top_20pct_series_share_of_abs_error": 0.6176975965499878
+  },
+  "oracle_best_of_models_WAPE": 0.09140664339065552,
+  "simple_average_of_ML_models_WAPE": 0.20970740914344788,
+  "stockout_row_share": 0.2102153229844767
+}

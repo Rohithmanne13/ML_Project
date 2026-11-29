@@ -1,0 +1,5 @@
+model,threads,train_rows,fit_seconds
+Random Forest,1,248439,2740.32
+Random Forest,24,248439,240.29
+XGBoost,1,248439,182.46
+XGBoost,24,248439,151.52

@@ -1,0 +1,9 @@
+{
+  "n_series": 436,
+  "status_counts": {
+    "evaluated": 338,
+    "no test-window rows (delisted earlier)": 89,
+    "excluded (no valid development observation)": 9
+  },
+  "feature_rows": 44753
+}

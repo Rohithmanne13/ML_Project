@@ -1,0 +1,20 @@
+{
+  "row": {
+    "model": "LASSO regression",
+    "config": "{\"alpha\": 0.0001, \"_target\": \"z\"}",
+    "val_WAPE": 0.31130958178283136,
+    "best_iteration": null,
+    "fit_seconds": 157.8,
+    "train_rows": 248439,
+    "device": "cpu"
+  },
+  "summary": {
+    "params": {
+      "alpha": 0.0001
+    },
+    "best_iteration": null,
+    "target": "z",
+    "val_curve": null,
+    "train_rows": 248439
+  }
+}

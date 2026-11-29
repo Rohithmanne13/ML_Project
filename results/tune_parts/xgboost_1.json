@@ -1,0 +1,58 @@
+{
+  "row": {
+    "model": "XGBoost",
+    "config": "{\"n_estimators\": 3000, \"learning_rate\": 0.08, \"reg_lambda\": 1.0, \"early_stopping_rounds\": 150, \"objective\": \"reg:squarederror\", \"max_depth\": 8, \"_target\": \"z\"}",
+    "val_WAPE": 0.2545182865223162,
+    "best_iteration": 33,
+    "fit_seconds": 9.4,
+    "train_rows": 248439,
+    "device": "cuda"
+  },
+  "summary": {
+    "params": {
+      "n_estimators": 3000,
+      "learning_rate": 0.08,
+      "reg_lambda": 1.0,
+      "early_stopping_rounds": 150,
+      "objective": "reg:squarederror",
+      "max_depth": 8
+    },
+    "best_iteration": 33,
+    "target": "z",
+    "val_curve": [
+      [
+        1,
+        0.33187131323344543
+      ],
+      [
+        26,
+        0.2714761011333229
+      ],
+      [
+        51,
+        0.3292266055918857
+      ],
+      [
+        76,
+        0.333755502148567
+      ],
+      [
+        101,
+        0.34075374285643517
+      ],
+      [
+        126,
+        0.3401412361678749
+      ],
+      [
+        151,
+        0.35863188225169124
+      ],
+      [
+        176,
+        0.3639489281068587
+      ]
+    ],
+    "train_rows": 248439
+  }
+}

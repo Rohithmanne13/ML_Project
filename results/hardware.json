@@ -1,0 +1,7 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700HX",
+  "logical_cores": 24,
+  "ram_GB": 8.2,
+  "python": "3.10.12",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+}

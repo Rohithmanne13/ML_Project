@@ -1,0 +1,20 @@
+{
+  "row": {
+    "model": "Ridge regression",
+    "config": "{\"alpha\": 100000.0, \"_target\": \"z\"}",
+    "val_WAPE": 0.2840114059681461,
+    "best_iteration": null,
+    "fit_seconds": 5.0,
+    "train_rows": 248439,
+    "device": "cpu"
+  },
+  "summary": {
+    "params": {
+      "alpha": 100000.0
+    },
+    "best_iteration": null,
+    "target": "z",
+    "val_curve": null,
+    "train_rows": 248439
+  }
+}

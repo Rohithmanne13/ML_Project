@@ -1,0 +1,9 @@
+{
+  "params": {
+    "n_components": 0.95
+  },
+  "target": "z",
+  "best_iteration": null,
+  "train_rows": 289281,
+  "fit_seconds": 20.985481455005356
+}

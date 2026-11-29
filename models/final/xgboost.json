@@ -1,0 +1,14 @@
+{
+  "params": {
+    "n_estimators": 3000,
+    "learning_rate": 0.08,
+    "reg_lambda": 1.0,
+    "early_stopping_rounds": 150,
+    "objective": "reg:absoluteerror",
+    "max_depth": 8
+  },
+  "target": "z",
+  "best_iteration": 1422,
+  "train_rows": 289281,
+  "fit_seconds": 478.33188127199537
+}

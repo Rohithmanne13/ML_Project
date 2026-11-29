@@ -1,0 +1,37 @@
+{
+  "runs": [
+    {
+      "utc": "2026-11-29T10:47:13",
+      "test_window": [
+        "2024-01-15",
+        "2024-06-02"
+      ],
+      "n_test": 140,
+      "models": [
+        "Naive (lag 14)",
+        "Seasonal mean (same weekday)",
+        "Linear regression (no PCA)",
+        "Ridge regression",
+        "LASSO regression",
+        "PCA + Linear regression",
+        "Decision Tree",
+        "Random Forest",
+        "AdaBoost",
+        "Gradient Boosting",
+        "XGBoost"
+      ],
+      "reason": "first and only planned test run",
+      "fitted_beforehand_on_development_data": [
+        "Linear regression (no PCA)",
+        "Ridge regression",
+        "LASSO regression",
+        "PCA + Linear regression",
+        "Decision Tree",
+        "Random Forest",
+        "AdaBoost",
+        "Gradient Boosting",
+        "XGBoost"
+      ]
+    }
+  ]
+}

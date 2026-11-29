@@ -1,0 +1,12 @@
+model,train_rows,fit_seconds,inference_seconds_per_100k,size_MB,n_params,n_nonzero_coef,n_components,explained_variance,n_trees,n_nodes,n_leaves,max_depth,oob_WAPE
+Naive (lag 14),0,0.0,0.0011,0.0,,,,,,,,,
+Seasonal mean (same weekday),0,0.0,0.0024,0.0,,,,,,,,,
+Linear regression (no PCA),289281,13.27,0.4524,0.013,195.0,194.0,,,,,,,
+Ridge regression,289281,13.34,0.4629,0.011,195.0,194.0,,,,,,,
+LASSO regression,289281,21.04,0.4682,0.011,195.0,35.0,,,,,,,
+PCA + Linear regression,289281,20.99,0.4919,0.115,12676.0,,65.0,0.952238342507166,,,,,
+Decision Tree,289281,158.95,0.0266,0.054,,,,,1.0,737.0,369.0,20.0,
+Random Forest,289281,851.12,0.8751,184.628,,,,,200.0,2563582.0,1281891.0,71.0,0.2095190180332464
+AdaBoost,289281,1722.88,1.5205,6.399,,,,,100.0,88520.0,44310.0,10.0,
+Gradient Boosting,289281,4273.46,1.0167,1.651,,,,,380.0,21550.0,10965.0,6.0,
+XGBoost,289281,478.33,0.8444,7.657,,,,,1422.0,197392.0,99407.0,8.0,

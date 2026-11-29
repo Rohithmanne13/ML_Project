@@ -1,0 +1,13 @@
+{
+  "params": {
+    "max_depth": 10,
+    "n_estimators": 100,
+    "learning_rate": 0.5,
+    "loss": "linear",
+    "_eval_every": 10
+  },
+  "target": "z",
+  "best_iteration": 100,
+  "train_rows": 289281,
+  "fit_seconds": 1722.8756962159969
+}

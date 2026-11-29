@@ -1,0 +1,54 @@
+{
+  "protocol": {
+    "first_date": "2020-08-01",
+    "last_date": "2024-06-02",
+    "D": 1402,
+    "n_test": 140,
+    "test_start": "2024-01-15",
+    "test_end": "2024-06-02",
+    "val_start": "2023-08-28",
+    "val_end": "2024-01-14",
+    "train_start": "2020-08-01",
+    "train_end": "2023-08-27",
+    "n_val": 140
+  },
+  "summary": {
+    "n_series_total": 436,
+    "test": {
+      "n_series_with_test_rows": 347,
+      "n_series_evaluated": 338,
+      "n_series_excluded_no_valid_dev_obs": 9,
+      "excluded_series_ids": [
+        "1205",
+        "1346",
+        "1774",
+        "220",
+        "2490",
+        "2520",
+        "2754",
+        "369",
+        "793"
+      ],
+      "n_series_without_any_valid_test_row": 89,
+      "n_valid_test_rows": 40539,
+      "n_evaluated_test_rows": 39940,
+      "n_rows_dropped_from_excluded_series": 599
+    },
+    "validation": {
+      "n_series_with_val_rows": 366,
+      "n_series_evaluated": 353,
+      "n_series_excluded_no_valid_train_obs": 13,
+      "n_evaluated_val_rows": 40098
+    },
+    "rows": {
+      "train_valid_rows": 248439,
+      "val_valid_rows": 40842,
+      "dev_valid_rows": 289281
+    }
+  },
+  "notes": {
+    "n_test_rule": "n_test = round(0.10 * 1402) = round(140.2) = 140",
+    "split": "time-based only; validation = last n_test days of development data",
+    "test_usage": "test window used once, by src/final.py, after all choices were made on validation"
+  }
+}

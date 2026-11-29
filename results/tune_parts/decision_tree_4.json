@@ -1,0 +1,21 @@
+{
+  "row": {
+    "model": "Decision Tree",
+    "config": "{\"max_depth\": 24, \"min_samples_split\": 2000, \"_target\": \"z\"}",
+    "val_WAPE": 0.2739412272064502,
+    "best_iteration": null,
+    "fit_seconds": 112.3,
+    "train_rows": 248439,
+    "device": "cpu"
+  },
+  "summary": {
+    "params": {
+      "max_depth": 24,
+      "min_samples_split": 2000
+    },
+    "best_iteration": null,
+    "target": "z",
+    "val_curve": null,
+    "train_rows": 248439
+  }
+}

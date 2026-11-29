@@ -1,0 +1,12 @@
+model,share_of_rows_best
+Naive (lag 14),0.15448172258387582
+Linear regression (no PCA),0.14263895843765648
+Seasonal mean (same weekday),0.12245868803204807
+Random Forest,0.08740610916374562
+PCA + Linear regression,0.08645468202303455
+Decision Tree,0.08582874311467201
+AdaBoost,0.07736604907361042
+XGBoost,0.07471206810215322
+Gradient Boosting,0.06412118177265899
+LASSO regression,0.05485728592889334
+Ridge regression,0.049674511767651475

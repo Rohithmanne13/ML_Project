@@ -1,0 +1,12 @@
+Error tree for XGBoost (target: |error| / scale)
+
+|--- discount <= 0.167
+|   |--- price_ratio_vs_14d <= 0.667
+|   |   |--- value: [1.469]
+|   |--- price_ratio_vs_14d >  0.667
+|   |   |--- dev_cv <= 0.384
+|   |   |   |--- value: [0.110]
+|   |   |--- dev_cv >  0.384
+|   |   |   |--- value: [0.199]
+|--- discount >  0.167
+|   |--- value: [0.674]

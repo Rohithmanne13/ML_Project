@@ -1,0 +1,118 @@
+feature,group,source_columns,information_used,relative_to_scale
+lag_14,lags,sales,>= 14,False
+rel_lag_14,lags,sales,>= 14,True
+lag_15,lags,sales,>= 14,False
+rel_lag_15,lags,sales,>= 14,True
+lag_16,lags,sales,>= 14,False
+rel_lag_16,lags,sales,>= 14,True
+lag_17,lags,sales,>= 14,False
+rel_lag_17,lags,sales,>= 14,True
+lag_18,lags,sales,>= 14,False
+rel_lag_18,lags,sales,>= 14,True
+lag_19,lags,sales,>= 14,False
+rel_lag_19,lags,sales,>= 14,True
+lag_20,lags,sales,>= 14,False
+rel_lag_20,lags,sales,>= 14,True
+lag_21,lags,sales,>= 14,False
+rel_lag_21,lags,sales,>= 14,True
+lag_28,lags,sales,>= 14,False
+rel_lag_28,lags,sales,>= 14,True
+lag_35,lags,sales,>= 14,False
+rel_lag_35,lags,sales,>= 14,True
+lag_42,lags,sales,>= 14,False
+rel_lag_42,lags,sales,>= 14,True
+lag_49,lags,sales,>= 14,False
+rel_lag_49,lags,sales,>= 14,True
+lag_56,lags,sales,>= 14,False
+rel_lag_56,lags,sales,>= 14,True
+lag_364,lags,sales,>= 14,False
+rel_lag_364,lags,sales,>= 14,True
+rmean_7,rolling,sales,>= 14 (window ends at t-14),False
+rel_rmean_7,rolling,sales,>= 14 (window ends at t-14),True
+rmean_14,rolling,sales,>= 14 (window ends at t-14),False
+rel_rmean_14,rolling,sales,>= 14 (window ends at t-14),True
+rmean_28,rolling,sales,>= 14 (window ends at t-14),False
+rel_rmean_28,rolling,sales,>= 14 (window ends at t-14),True
+rmean_56,rolling,sales,>= 14 (window ends at t-14),False
+rel_rmean_56,rolling,sales,>= 14 (window ends at t-14),True
+rmean_112,rolling,sales,>= 14 (window ends at t-14),False
+rel_rmean_112,rolling,sales,>= 14 (window ends at t-14),True
+rmean_364,rolling,sales,>= 14 (window ends at t-14),False
+rel_rmean_364,rolling,sales,>= 14 (window ends at t-14),True
+rstd_7,rolling,sales,>= 14 (window ends at t-14),False
+rstd_28,rolling,sales,>= 14 (window ends at t-14),False
+cv_28,rolling,sales,>= 14 (window ends at t-14),False
+swd_mean_5,rolling,sales,>= 14 (window ends at t-14),False
+rel_swd_mean_5,rolling,sales,>= 14 (window ends at t-14),True
+weekday_index_16w,rolling,sales,>= 14 (window ends at t-14),False
+last_obs,rolling,sales,>= 14 (window ends at t-14),False
+rel_last_obs,rolling,sales,>= 14 (window ends at t-14),True
+days_since_obs,rolling,sales,>= 14 (window ends at t-14),False
+days_since_sale,rolling,sales,>= 14 (window ends at t-14),False
+hist_len,rolling,sales,>= 14 (window ends at t-14),False
+valid_share_28,rolling,sales,>= 14 (window ends at t-14),False
+zero_share_28,rolling,sales,>= 14 (window ends at t-14),False
+trend_7_28,rolling,sales,>= 14 (window ends at t-14),False
+trend_28_112,rolling,sales,>= 14 (window ends at t-14),False
+dow,calendar,timestamp,day t (known),False
+dom,calendar,timestamp,day t (known),False
+month,calendar,timestamp,day t (known),False
+weekofyear,calendar,timestamp,day t (known),False
+dayofyear,calendar,timestamp,day t (known),False
+is_weekend,calendar,timestamp,day t (known),False
+days_to_month_end,calendar,timestamp,day t (known),False
+holiday,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+shops_closed,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+winter_school_holidays,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+school_holidays,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+days_to_next_hol,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+days_since_hol,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+hol_next1,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+hol_next2,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+hol_prev1,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+days_to_next_closed,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+days_since_closed,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+closed_next1,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+closed_next2,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+closed_prev1,events,"holiday, shops_closed, school_holidays, winter_school_holidays","day t, t+1, t+2 (known calendar)",False
+price,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+log_price,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+type_0_discount,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+type_1_discount,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+type_2_discount,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+type_3_discount,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+type_4_discount,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+type_5_discount,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+type_6_discount,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+max_discount,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+n_discount_types,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+effective_price,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+price_ratio_lag14,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+price_ratio_rmean28,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+eff_price_ratio_rmean28,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+discount_rmean_28,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+discount_vs_usual,price_promo,"sell_price_main, type_*_discount",day t (known); price history ratios use t-14,False
+avail_lag_14,outcome_lagged,availability,>= 14,False
+avail_rmean_7,outcome_lagged,availability,>= 14,False
+avail_rmean_28,outcome_lagged,availability,>= 14,False
+orders_lag_14,outcome_lagged,total_orders (+ sales for units_per_order),>= 14,False
+orders_rmean_7,outcome_lagged,total_orders (+ sales for units_per_order),>= 14,False
+orders_rmean_28,outcome_lagged,total_orders (+ sales for units_per_order),>= 14,False
+orders_swd_mean_5,outcome_lagged,total_orders (+ sales for units_per_order),>= 14,False
+wh_orders_rmean_7,outcome_lagged,total_orders (+ sales for units_per_order),>= 14,False
+wh_orders_trend_7_28,outcome_lagged,total_orders (+ sales for units_per_order),>= 14,False
+units_per_order_28,outcome_lagged,total_orders (+ sales for units_per_order),>= 14,False
+wh_code,static,static columns,static,False
+l1_code,static,static columns,static,False
+l2_code,static,static columns,static,False
+l3_code,static,static columns,static,False
+l4_code,static,static columns,static,False
+prefix_code,static,static columns,static,False
+product_code,static,static columns,static,False
+l3wh_rmean_28,hierarchy,sales (aggregated over category / product / warehouse),>= 14 (window ends at t-14),False
+product_allwh_rmean_28,hierarchy,sales (aggregated over category / product / warehouse),>= 14 (window ends at t-14),False
+wh_rmean_28,hierarchy,sales (aggregated over category / product / warehouse),>= 14 (window ends at t-14),False
+wh_trend_7_28,hierarchy,sales (aggregated over category / product / warehouse),>= 14 (window ends at t-14),False
+rel_to_l3wh,hierarchy,sales (aggregated over category / product / warehouse),>= 14 (window ends at t-14),True
+rel_l3wh,hierarchy,sales (aggregated over category / product / warehouse),>= 14 (window ends at t-14),True
+rel_product_allwh,hierarchy,sales (aggregated over category / product / warehouse),>= 14 (window ends at t-14),True

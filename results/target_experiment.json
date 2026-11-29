@@ -1,0 +1,53 @@
+{
+  "options": [
+    {
+      "target": "raw",
+      "loss": "squared (L2)",
+      "val_WAPE": 0.24949178251069432,
+      "val_bias": -0.013052254653632755,
+      "best_iteration": 270,
+      "seconds": 9.9
+    },
+    {
+      "target": "raw",
+      "loss": "absolute (L1)",
+      "val_WAPE": 0.23816218532757027,
+      "val_bias": -0.07089948025131998,
+      "best_iteration": 808,
+      "seconds": 23.0
+    },
+    {
+      "target": "log",
+      "loss": "squared (L2)",
+      "val_WAPE": 0.2443063628804409,
+      "val_bias": -0.09804702187916679,
+      "best_iteration": 135,
+      "seconds": 7.3
+    },
+    {
+      "target": "z",
+      "loss": "squared (L2)",
+      "val_WAPE": 0.2580100866213749,
+      "val_bias": -0.004502794273003551,
+      "best_iteration": 26,
+      "seconds": 4.9
+    },
+    {
+      "target": "z",
+      "loss": "absolute (L1)",
+      "val_WAPE": 0.23576835448397276,
+      "val_bias": -0.06980568956408706,
+      "best_iteration": 245,
+      "seconds": 8.4
+    }
+  ],
+  "chosen": {
+    "target": "z",
+    "loss": "absolute (L1)",
+    "val_WAPE": 0.23576835448397276,
+    "val_bias": -0.06980568956408706,
+    "best_iteration": 245,
+    "seconds": 8.4
+  },
+  "note": "XGBoost on the 400k-row training sample, learning rate 0.1, max_depth 8, early stopping on validation WAPE (all evaluated validation rows); test untouched"
+}

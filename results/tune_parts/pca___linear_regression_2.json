@@ -1,0 +1,20 @@
+{
+  "row": {
+    "model": "PCA + Linear regression",
+    "config": "{\"n_components\": 20, \"_target\": \"raw\"}",
+    "val_WAPE": 0.7022819529238397,
+    "best_iteration": null,
+    "fit_seconds": 6.6,
+    "train_rows": 248439,
+    "device": "cpu"
+  },
+  "summary": {
+    "params": {
+      "n_components": 20
+    },
+    "best_iteration": null,
+    "target": "raw",
+    "val_curve": null,
+    "train_rows": 248439
+  }
+}

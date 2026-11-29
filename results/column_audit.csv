@@ -1,0 +1,16 @@
+column,type,use_for_day_t,justification
+sales,outcome-like (TARGET),only through lags >= 14 days,Units sold on day t - the quantity being forecast; known only after day t.
+total_orders,outcome-like (ambiguous -> treated as outcome),only lagged >= 14 days,"Realised number of orders on day t, not known 14 days ahead; fev labels it 'known' but it varies across products within the same warehouse-day (median spread 3.5%), so it is not a planned quantity."
+availability,outcome-like,only lagged >= 14 days (day-t value used only for post-hoc error analysis),Share of day t the product was in stock - observed only once the day is over.
+sell_price_main,known-in-advance,day t value allowed,The retailer sets its own selling price ahead of time (a planned price).
+type_0_discount ... type_6_discount,known-in-advance,day t value allowed,Planned promotional discounts decided by the retailer before the day; 32 negative values clipped to 0.
+holiday,known-in-advance,"day t (and t+1, t+2) allowed",Public-holiday calendar of the warehouse's country/region is published years ahead.
+shops_closed,known-in-advance,"day t (and t+1, t+2) allowed",Legally mandated shop-closure days are known in advance from the calendar.
+school_holidays,known-in-advance,day t allowed,School-holiday calendars are published in advance.
+winter_school_holidays,known-in-advance,day t allowed,Winter school-holiday calendars are published in advance.
+timestamp,known-in-advance (calendar),day t calendar fields allowed,"Day of week, month, day of year, etc. are deterministic functions of the date."
+product_unique_id,static,"allowed (integer code, vocabulary fitted on development data)",Product identity does not change over time.
+name,static,allowed (product-type prefix as integer code),Product name is fixed; its prefix (e.g. 'Plum') groups product variants.
+L1_category_name_en ... L4_category_name_en,static,allowed (integer codes),Category hierarchy of a product is fixed.
+warehouse,static,allowed (integer code),Location of the series is fixed.
+id,static (identifier),"used only to group rows into series, not as a feature",Series identifier = one product at one warehouse.

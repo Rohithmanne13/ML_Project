@@ -1,0 +1,23 @@
+{
+  "row": {
+    "model": "Random Forest",
+    "config": "{\"n_estimators\": 200, \"max_samples\": 0.1, \"max_features\": 0.5, \"min_samples_split\": 200, \"_target\": \"z\"}",
+    "val_WAPE": 0.2789930765017088,
+    "best_iteration": null,
+    "fit_seconds": 176.2,
+    "train_rows": 248439,
+    "device": "cpu"
+  },
+  "summary": {
+    "params": {
+      "n_estimators": 200,
+      "max_samples": 0.1,
+      "max_features": 0.5,
+      "min_samples_split": 200
+    },
+    "best_iteration": null,
+    "target": "z",
+    "val_curve": null,
+    "train_rows": 248439
+  }
+}

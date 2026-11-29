@@ -1,0 +1,175 @@
+config,type,model,n_features,val_WAPE,fit_seconds
+full,full,XGBoost,117,0.2358339238049517,11.4
+drop lags,leave-one-group-out,XGBoost,89,0.2317864929683316,31.8
+drop rolling,leave-one-group-out,XGBoost,90,0.2385273823360559,26.3
+drop calendar,leave-one-group-out,XGBoost,110,0.2412298585648482,15.6
+drop events,leave-one-group-out,XGBoost,103,0.2386748521569182,18.1
+drop price_promo,leave-one-group-out,XGBoost,100,0.2710140265335656,18.8
+drop outcome_lagged,leave-one-group-out,XGBoost,107,0.2354963926710541,21.8
+drop lags,leave-one-group-out,Random Forest,89,0.2565249022002554,227.7
+drop static,leave-one-group-out,XGBoost,110,0.2355428924934128,16.5
+full,full,Random Forest,117,0.2533062536980041,310.8
+drop hierarchy,leave-one-group-out,XGBoost,110,0.2349340913306044,13.1
+forward: lags,forward,XGBoost,28,0.2813949963956292,17.7
+forward: lags + rolling,forward,XGBoost,55,0.2862248328837152,8.4
+forward: lags + rolling + calendar+events,forward,XGBoost,76,0.2714979549500134,18.3
+forward: lags + rolling + calendar+events + price_promo,forward,XGBoost,93,0.2346947281050531,26.2
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged,forward,XGBoost,103,0.2338764285702082,30.8
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged + static,forward,XGBoost,110,0.2349340913306044,17.5
+LASSO-selected (34 features),feature selection (LASSO),XGBoost,34,0.2398451246000988,5.7
+drop rolling,leave-one-group-out,Random Forest,90,0.2551631950468587,206.5
+PCA k=5,PCA (explained variance 0.50),XGBoost,5,0.3073798458754281,2.6
+PCA k=10,PCA (explained variance 0.60),XGBoost,10,0.2673003628321311,5.3
+PCA k=20,PCA (explained variance 0.73),XGBoost,20,0.2535075160153253,7.8
+PCA k=40,PCA (explained variance 0.86),XGBoost,40,0.2427840789257963,20.7
+top-5 features,feature selection (RF importance),XGBoost,5,0.3076971494467529,4.0
+top-10 features,feature selection (RF importance),XGBoost,10,0.2722013984880354,5.5
+top-20 features,feature selection (RF importance),XGBoost,20,0.2630361468983963,5.5
+drop calendar,leave-one-group-out,Random Forest,110,0.2541003033526783,329.8
+top-40 features,feature selection (RF importance),XGBoost,40,0.2417243547990332,5.3
+drop events,leave-one-group-out,Random Forest,103,0.2539650912640024,273.8
+drop price_promo,leave-one-group-out,Random Forest,100,0.3111409983434158,165.2
+drop outcome_lagged,leave-one-group-out,Random Forest,107,0.2509269911418617,213.3
+drop static,leave-one-group-out,Random Forest,110,0.253912040984016,223.4
+forward: lags,forward,Random Forest,28,0.2992340263816559,81.0
+drop hierarchy,leave-one-group-out,Random Forest,110,0.2529765382460405,219.7
+forward: lags + rolling,forward,Random Forest,55,0.3107618553403576,168.5
+forward: lags + rolling + calendar+events,forward,Random Forest,76,0.3089846042294961,183.7
+forward: lags + rolling + calendar+events + price_promo,forward,Random Forest,93,0.2529665190945276,175.3
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged,forward,Random Forest,103,0.2548941946091877,139.6
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged + static,forward,Random Forest,110,0.2529765382460406,146.1
+PCA k=5,PCA (explained variance 0.50),Random Forest,5,0.3228342850084248,7.5
+LASSO-selected (34 features),feature selection (LASSO),Random Forest,34,0.2582877238689672,42.7
+horizon h=1 (INVALID: < 14),lead time (horizon),XGBoost,121,0.197186941545908,11.4
+horizon h=7 (INVALID: < 14),lead time (horizon),XGBoost,119,0.2216175751416562,10.8
+horizon h=14 (the rule),lead time (horizon),XGBoost,117,0.2352607705215691,12.5
+horizon h=21,lead time (horizon),XGBoost,115,0.2457861161167452,11.3
+horizon h=28,lead time (horizon),XGBoost,113,0.258122118206835,17.2
+full,full,Linear regression,117,0.3154846736840502,2.9
+full,full,Decision Tree,117,0.2738392305888803,29.6
+drop lags,leave-one-group-out,Decision Tree,89,0.2734835888978294,19.0
+drop lags,leave-one-group-out,Linear regression,89,0.3155002966877334,3.2
+drop rolling,leave-one-group-out,Decision Tree,90,0.2951279894359461,25.9
+drop calendar,leave-one-group-out,Decision Tree,110,0.2745593655682238,31.2
+drop rolling,leave-one-group-out,Linear regression,90,0.3152211316405265,3.3
+drop lags,leave-one-group-out,AdaBoost,89,0.2755304840645404,254.3
+drop calendar,leave-one-group-out,AdaBoost,110,0.2697171372764498,156.0
+drop events,leave-one-group-out,Decision Tree,103,0.2753656744349712,30.9
+full,full,AdaBoost,117,0.2751770896001933,380.7
+drop calendar,leave-one-group-out,Linear regression,110,0.3060091208274386,3.5
+drop price_promo,leave-one-group-out,Decision Tree,100,0.3167615270537609,31.4
+drop rolling,leave-one-group-out,AdaBoost,90,0.3622061382940992,276.0
+drop outcome_lagged,leave-one-group-out,Decision Tree,107,0.2717061529024178,26.9
+drop events,leave-one-group-out,Linear regression,103,0.3143203586093234,3.1
+drop lags,leave-one-group-out,Gradient Boosting,89,0.234732691228592,456.1
+drop static,leave-one-group-out,Decision Tree,110,0.2729359487536213,30.5
+drop price_promo,leave-one-group-out,Linear regression,100,0.3414146267343341,3.9
+drop hierarchy,leave-one-group-out,Decision Tree,110,0.2733220468635559,28.7
+drop rolling,leave-one-group-out,Gradient Boosting,90,0.2397886375373169,489.2
+forward: lags,forward,Decision Tree,28,0.313141941282728,13.1
+drop outcome_lagged,leave-one-group-out,Linear regression,107,0.2957603315309305,3.0
+forward: lags + rolling,forward,Decision Tree,55,0.3121548286426022,23.0
+full,full,Gradient Boosting,117,0.2352232265568221,714.1
+drop static,leave-one-group-out,Linear regression,110,0.2824024974666255,3.8
+forward: lags + rolling + calendar+events,forward,Decision Tree,76,0.3087225030966271,24.6
+drop price_promo,leave-one-group-out,AdaBoost,100,0.2988606198782073,327.7
+forward: lags + rolling + calendar+events + price_promo,forward,Decision Tree,93,0.690228638279004,24.2
+drop events,leave-one-group-out,AdaBoost,103,0.273822099521765,365.8
+drop hierarchy,leave-one-group-out,Linear regression,110,0.308376084531982,2.8
+drop outcome_lagged,leave-one-group-out,AdaBoost,107,0.2771300553510866,322.4
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged,forward,Decision Tree,103,0.2716329434412298,26.7
+drop static,leave-one-group-out,AdaBoost,110,0.2775881865943941,318.7
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged + static,forward,Decision Tree,110,0.2733220468635559,27.5
+forward: lags,forward,Linear regression,28,0.3117515250067343,0.7
+drop calendar,leave-one-group-out,Gradient Boosting,110,0.2439960104340649,711.4
+forward: lags,forward,AdaBoost,28,0.3295268072423478,36.4
+top-5 features,feature selection (RF importance),Decision Tree,5,0.330002465870739,1.8
+top-10 features,feature selection (RF importance),Decision Tree,10,0.2986541827908759,3.8
+forward: lags + rolling,forward,AdaBoost,55,0.3015442045452989,68.7
+forward: lags + rolling,forward,Linear regression,55,0.2935863906420191,1.7
+forward: lags + rolling + calendar+events,forward,AdaBoost,76,0.2995767873656796,92.0
+top-20 features,feature selection (RF importance),Decision Tree,20,0.6963756184958391,6.1
+top-40 features,feature selection (RF importance),Decision Tree,40,0.2796136712704819,11.2
+forward: lags + rolling + calendar+events,forward,Linear regression,76,0.2931468119955187,1.9
+drop hierarchy,leave-one-group-out,AdaBoost,110,0.2785188593744542,327.2
+LASSO-selected (34 features),feature selection (LASSO),Decision Tree,34,0.2736768641479868,8.5
+PCA k=5,PCA (explained variance 0.50),Decision Tree,5,0.3253301058567223,2.5
+forward: lags + rolling + calendar+events + price_promo,forward,Linear regression,93,0.2688472153789761,2.4
+top-5 features,feature selection (RF importance),AdaBoost,5,0.3589227338241089,7.6
+PCA k=10,PCA (explained variance 0.60),Decision Tree,10,0.2889194027794136,4.7
+forward: lags + rolling + calendar+events + price_promo,forward,AdaBoost,93,0.2779107316562067,224.7
+PCA k=20,PCA (explained variance 0.73),Decision Tree,20,0.2872767324739797,10.2
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged,forward,Linear regression,103,0.2717041863460696,2.5
+drop events,leave-one-group-out,Gradient Boosting,103,0.2415089620000105,694.7
+top-10 features,feature selection (RF importance),AdaBoost,10,0.3173895271380019,15.5
+PCA k=40,PCA (explained variance 0.86),Decision Tree,40,0.2981470356363579,18.7
+top-20 features,feature selection (RF importance),AdaBoost,20,0.2914215668842194,20.9
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged + static,forward,Linear regression,110,0.308376084531982,2.9
+drop price_promo,leave-one-group-out,Gradient Boosting,100,0.2730739310723697,672.7
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged,forward,AdaBoost,103,0.2798300240493325,276.5
+drop outcome_lagged,leave-one-group-out,Gradient Boosting,107,0.239308584208799,636.6
+top-5 features,feature selection (RF importance),Linear regression,5,0.3209095960028996,0.1
+LASSO-selected (34 features),feature selection (LASSO),AdaBoost,34,0.2754856927138966,42.7
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged + static,forward,AdaBoost,110,0.2785188593744542,327.7
+PCA k=5,PCA (explained variance 0.50),AdaBoost,5,0.3179221978930723,26.7
+top-40 features,feature selection (RF importance),AdaBoost,40,0.2760885494698468,119.6
+top-10 features,feature selection (RF importance),Linear regression,10,0.299187386988914,0.2
+PCA k=10,PCA (explained variance 0.60),AdaBoost,10,0.2982453228613714,47.6
+top-20 features,feature selection (RF importance),Linear regression,20,0.279990871077221,0.4
+top-40 features,feature selection (RF importance),Linear regression,40,0.2874974016914083,0.9
+LASSO-selected (34 features),feature selection (LASSO),Linear regression,34,0.2818420575955329,0.7
+PCA k=5,PCA (explained variance 0.50),Linear regression,5,0.3308352941343864,3.6
+PCA k=20,PCA (explained variance 0.73),AdaBoost,20,0.2956175710849075,109.1
+PCA k=10,PCA (explained variance 0.60),Linear regression,10,0.3078325918962896,3.7
+PCA k=20,PCA (explained variance 0.73),Linear regression,20,0.2996409285816284,3.6
+drop static,leave-one-group-out,Gradient Boosting,110,0.2408904906907747,689.4
+forward: lags,forward,Gradient Boosting,28,0.283782930349125,258.4
+PCA k=40,PCA (explained variance 0.86),Linear regression,40,0.2968534545987742,3.7
+PCA k=40,PCA (explained variance 0.86),AdaBoost,40,0.288528617741227,223.2
+forward: lags + rolling,forward,Gradient Boosting,55,0.2849134039940314,507.4
+drop hierarchy,leave-one-group-out,Gradient Boosting,110,0.2383131118347137,661.6
+forward: lags + rolling + calendar+events,forward,Gradient Boosting,76,0.2730907065724626,571.9
+top-5 features,feature selection (RF importance),Gradient Boosting,5,0.3171621274431258,44.0
+forward: lags + rolling + calendar+events + price_promo,forward,Gradient Boosting,93,0.2385901359006337,606.9
+top-10 features,feature selection (RF importance),Gradient Boosting,10,0.286408571055825,95.4
+top-20 features,feature selection (RF importance),Gradient Boosting,20,0.2709686051542856,164.4
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged,forward,Gradient Boosting,103,0.2378184851232601,702.3
+forward: lags + rolling + calendar+events + price_promo + outcome_lagged + static,forward,Gradient Boosting,110,0.2383131118347137,723.2
+LASSO-selected (34 features),feature selection (LASSO),Gradient Boosting,34,0.2403003257213267,231.0
+PCA k=5,PCA (explained variance 0.50),Gradient Boosting,5,0.3082184090373417,69.1
+top-40 features,feature selection (RF importance),Gradient Boosting,40,0.244370885611934,344.5
+PCA k=10,PCA (explained variance 0.60),Gradient Boosting,10,0.267157437823446,137.6
+PCA k=20,PCA (explained variance 0.73),Gradient Boosting,20,0.2550830205089325,252.0
+PCA k=40,PCA (explained variance 0.86),Gradient Boosting,40,0.2475386452157873,488.8
+horizon h=1 (INVALID: < 14),lead time (horizon),Linear regression,121,0.2108577760939096,3.0
+horizon h=1 (INVALID: < 14),lead time (horizon),Decision Tree,121,0.2217349000650195,28.7
+horizon h=7 (INVALID: < 14),lead time (horizon),Decision Tree,119,0.2587721787763614,29.8
+horizon h=7 (INVALID: < 14),lead time (horizon),Linear regression,119,0.2672707385936843,3.3
+horizon h=14 (the rule),lead time (horizon),Decision Tree,117,0.2738392305888803,38.8
+horizon h=14 (the rule),lead time (horizon),Linear regression,117,0.3154846736840502,4.5
+horizon h=21,lead time (horizon),Decision Tree,115,0.2903688898632386,34.5
+horizon h=21,lead time (horizon),Linear regression,115,0.3523226710388747,4.4
+horizon h=28,lead time (horizon),Decision Tree,113,0.3187498462501068,33.7
+horizon h=28,lead time (horizon),Linear regression,113,0.3867978853874821,3.6
+horizon h=7 (INVALID: < 14),lead time (horizon),AdaBoost,119,0.2571561589822466,347.9
+horizon h=1 (INVALID: < 14),lead time (horizon),AdaBoost,121,0.2237251204303667,418.4
+horizon h=14 (the rule),lead time (horizon),AdaBoost,117,0.2751770896001933,370.6
+horizon h=21,lead time (horizon),AdaBoost,115,0.2821148632497042,357.6
+horizon h=28,lead time (horizon),AdaBoost,113,0.2952490544035069,362.9
+horizon h=1 (INVALID: < 14),lead time (horizon),Gradient Boosting,121,0.1978089052994582,780.9
+horizon h=7 (INVALID: < 14),lead time (horizon),Gradient Boosting,119,0.2251221608760199,769.7
+horizon h=14 (the rule),lead time (horizon),Gradient Boosting,117,0.2352232265568221,753.3
+horizon h=21,lead time (horizon),Gradient Boosting,115,0.2507828634096348,719.6
+top-5 features,feature selection (RF importance),Random Forest,5,0.3203903681929122,4.5
+top-10 features,feature selection (RF importance),Random Forest,10,0.2739494060451869,10.0
+top-20 features,feature selection (RF importance),Random Forest,20,0.2624175744404233,17.7
+top-40 features,feature selection (RF importance),Random Forest,40,0.2546669084492502,34.5
+PCA k=10,PCA (explained variance 0.60),Random Forest,10,0.2750960769209944,9.6
+horizon h=28,lead time (horizon),Gradient Boosting,113,0.2622031002512277,758.9
+PCA k=20,PCA (explained variance 0.73),Random Forest,20,0.2709182615007015,19.9
+PCA k=40,PCA (explained variance 0.86),Random Forest,40,0.2660245679994942,45.9
+horizon h=1 (INVALID: < 14),lead time (horizon),Random Forest,121,0.2058560741752609,104.6
+horizon h=7 (INVALID: < 14),lead time (horizon),Random Forest,119,0.2353256803995519,104.9
+horizon h=14 (the rule),lead time (horizon),Random Forest,117,0.2533062536980041,114.5
+horizon h=21,lead time (horizon),Random Forest,115,0.2682698404255215,109.3
+horizon h=28,lead time (horizon),Random Forest,113,0.2807790834040726,83.7

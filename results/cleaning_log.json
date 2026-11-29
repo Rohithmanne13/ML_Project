@@ -1,0 +1,100 @@
+{
+  "raw_series": 5390,
+  "raw_rows": 4960929,
+  "regular_daily_grid": true,
+  "rows_missing_target": 953562,
+  "share_missing_target": 0.1922144017783766,
+  "covariate_missing_share_on_missing_target_rows": {
+    "sell_price_main": 0.9999454676255976,
+    "type_0_discount": 0.9999454676255976,
+    "type_1_discount": 0.9999454676255976,
+    "type_2_discount": 0.9999454676255976,
+    "type_3_discount": 0.9999454676255976,
+    "type_4_discount": 0.9999454676255976,
+    "type_5_discount": 0.9999454676255976,
+    "type_6_discount": 0.9999454676255976,
+    "holiday": 0.9999454676255976,
+    "shops_closed": 0.9999454676255976,
+    "winter_school_holidays": 0.9999454676255976,
+    "school_holidays": 0.9999454676255976,
+    "total_orders": 1.0,
+    "availability": 0.9999454676255976
+  },
+  "negative_discounts_clipped_to_0": {
+    "type_0_discount": {
+      "n_negative": 27,
+      "min_before": -20.94930076599121
+    },
+    "type_1_discount": {
+      "n_negative": 0,
+      "min_before": 0.0
+    },
+    "type_2_discount": {
+      "n_negative": 0,
+      "min_before": 0.0
+    },
+    "type_3_discount": {
+      "n_negative": 0,
+      "min_before": 0.0
+    },
+    "type_4_discount": {
+      "n_negative": 1,
+      "min_before": -0.047120001167058945
+    },
+    "type_5_discount": {
+      "n_negative": 0,
+      "min_before": 0.0
+    },
+    "type_6_discount": {
+      "n_negative": 4,
+      "min_before": -0.8014900088310242
+    }
+  },
+  "discounts_ge_1_capped": {
+    "type_0_discount": 0,
+    "type_1_discount": 0,
+    "type_2_discount": 0,
+    "type_3_discount": 0,
+    "type_4_discount": 0,
+    "type_5_discount": 0,
+    "type_6_discount": 0
+  },
+  "negative_sales": 0,
+  "nonpositive_prices": 0,
+  "share_zero_sales_of_valid": 0.012279134903291862,
+  "subset": {
+    "method": "stratified (by warehouse) random sample of whole series, seed 42",
+    "target_rows": 400000,
+    "full_rows": 4960929,
+    "full_series": 5390,
+    "rows": 403490,
+    "series": 436,
+    "row_share_by_warehouse_full": {
+      "Prague_3": 0.1874,
+      "Prague_1": 0.1868,
+      "Prague_2": 0.1852,
+      "Budapest_1": 0.1602,
+      "Brno_1": 0.1574,
+      "Munich_1": 0.0721,
+      "Frankfurt_1": 0.0507
+    },
+    "row_share_by_warehouse_subset": {
+      "Prague_2": 0.1871,
+      "Prague_3": 0.1865,
+      "Prague_1": 0.1858,
+      "Budapest_1": 0.1596,
+      "Brno_1": 0.1567,
+      "Munich_1": 0.073,
+      "Frankfurt_1": 0.0513
+    },
+    "L1_categories_full": 3,
+    "L1_categories_subset": 3,
+    "first_date_full": "2020-08-01",
+    "first_date_subset": "2020-08-01",
+    "last_date_full": "2024-06-02",
+    "last_date_subset": "2024-06-02"
+  },
+  "n_name_prefixes": 96,
+  "final_rows": 403490,
+  "final_series": 436
+}

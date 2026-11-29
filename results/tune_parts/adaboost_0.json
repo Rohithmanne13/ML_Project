@@ -1,0 +1,65 @@
+{
+  "row": {
+    "model": "AdaBoost",
+    "config": "{\"max_depth\": 6, \"n_estimators\": 100, \"learning_rate\": 0.5, \"loss\": \"linear\", \"_eval_every\": 10, \"_target\": \"raw\"}",
+    "val_WAPE": 0.3066304482803943,
+    "best_iteration": 20,
+    "fit_seconds": 440.0,
+    "train_rows": 248439,
+    "device": "cpu"
+  },
+  "summary": {
+    "params": {
+      "max_depth": 6,
+      "n_estimators": 100,
+      "learning_rate": 0.5,
+      "loss": "linear",
+      "_eval_every": 10
+    },
+    "best_iteration": 20,
+    "target": "raw",
+    "val_curve": [
+      [
+        10,
+        0.31156288825252376
+      ],
+      [
+        20,
+        0.3066304482803943
+      ],
+      [
+        30,
+        0.31562160495434816
+      ],
+      [
+        40,
+        0.3397245157102128
+      ],
+      [
+        50,
+        0.38613226459385813
+      ],
+      [
+        60,
+        0.47858518627841434
+      ],
+      [
+        70,
+        0.562150460929136
+      ],
+      [
+        80,
+        0.7338014986437096
+      ],
+      [
+        90,
+        1.0534290510667947
+      ],
+      [
+        100,
+        1.296876058868231
+      ]
+    ],
+    "train_rows": 248439
+  }
+}

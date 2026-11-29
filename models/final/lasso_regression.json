@@ -1,0 +1,9 @@
+{
+  "params": {
+    "alpha": 0.01
+  },
+  "target": "z",
+  "best_iteration": null,
+  "train_rows": 289281,
+  "fit_seconds": 21.0350337389973
+}

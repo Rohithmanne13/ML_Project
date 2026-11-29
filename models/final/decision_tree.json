@@ -1,0 +1,10 @@
+{
+  "params": {
+    "max_depth": 20,
+    "min_samples_split": 2000
+  },
+  "target": "z",
+  "best_iteration": null,
+  "train_rows": 289281,
+  "fit_seconds": 158.9489701709972
+}
