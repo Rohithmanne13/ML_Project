@@ -1465,7 +1465,12 @@ for the test days, next to what actually happened) with adjustable costs
 the model benchmark, a \textbf{what-if simulator} (change a planned
 price, discount or holiday and the model re-predicts), the
 \textbf{stocking plan for the next 14 days}, the three analyses, and the
-rules of the protocol. Section 14 describes every page and its controls.
+rules of the protocol. Four pages (data explorer, forecast \& stock,
+what-if simulator, next-14-days plan) take their input either one at a
+time or in \textbf{batch}, as an uploaded CSV file with a downloadable
+template: invalid rows are reported and skipped, and every result can be
+downloaded as a CSV file. Section 14 describes every page and its
+controls.
 
 \begin{figure}
 \centering
@@ -1727,13 +1732,17 @@ WAPE of all models with confidence intervals & --- \\
 \textbf{Data explorer} & for one series: status, listed days, sales,
 price and discount over time with the validation and test windows
 shaded; tabs with the EDA figures, the column audit, the catalogue of
-the 117 features and the cleaning log & warehouse, category, product \\
+the 117 features and the cleaning log & warehouse, category, product; or
+batch: a CSV of series ids → a summary of every series and their daily
+history (CSV) \\
 \textbf{Forecast \& stock} & the test-window backtest: actual sales,
 forecasts of up to 4 models, the stock \(q\); WAPE, bias, NSC and fill
 rate for this series and for all evaluated series & series; models
 shown; model used for \(q\); costs \(c_u\), \(c_o\); policy P0
 (\(q=\hat y\)), P1 (one safety margin) or P1s (margin per category). The
-margin is re-fitted live on validation for the chosen costs \\
+margin is re-fitted live on validation for the chosen costs; or batch: a
+CSV of series ids → WAPE, bias, NSC, fill rate per series and all their
+test-window forecasts and stock (CSV) \\
 \textbf{Model benchmark} & the full results table, validation vs test
 WAPE, NSC for every cost ratio, every configuration tried in tuning &
 --- \\
@@ -1742,11 +1751,14 @@ series and day (test window or the 14 days after the data ends), the
 forecast before and after the change, the resulting stock, and curves of
 predicted demand against price and discount & model, day, price change
 (\%), discount (\%), discount type, public holiday on day \(t\), shops
-closed on day \(t+1\), costs \\
+closed on day \(t+1\), costs; or batch: a CSV with one scenario per row
+(series id, date, optional changes) → original and what-if forecast and
+stock for every row (CSV) \\
 \textbf{Next-14-days plan} & the stocking plan for 2024-06-03 to
 2024-06-16 (the days that can be decided at the end of the data), per
 warehouse, as a chart and a table; downloadable as CSV & warehouse,
-category, model, policy, costs \\
+category, model, policy, costs; or batch: a CSV of series ids → the plan
+for exactly those series \\
 \textbf{Analyses A · C · E} & tabs with the ablation results, the
 efficiency results and the error analysis (WAPE per segment, K-means
 clusters) & segment and models in the error tab \\
@@ -1757,6 +1769,21 @@ definitions, the leakage-test output and the column audit & --- \\
 \end{table}
 
 }
+
+\textbf{Batch input files.} On each of the four pages, choose
+\emph{Batch (upload a CSV file)} above the controls. Every file needs a
+column \texttt{id} (the series id shown in every series label,
+e.g.~\emph{Roll\_11 @ Brno\_1 (id 1032)}); the what-if file also needs
+\texttt{date} (YYYY-MM-DD, a day of the test window or of the 14 days
+after the data ends) and may contain \texttt{price\_change\_pct}
+(\(-50\) to 50), \texttt{discount\_pct} (0 to 70),
+\texttt{discount\_type} (0 to 6), \texttt{holiday} and
+\texttt{closed\_next\_day} (1/0) --- an empty cell keeps the original
+plan, the same ranges as the single-input sliders. At most 5,000 rows
+per file; a template with real examples can be downloaded on each page.
+Rows with an unknown id, a series without data in the requested window,
+a wrong date or an out-of-range value are listed with the reason and
+skipped.
 
 \subsection{Quick checks}\label{quick-checks}
 

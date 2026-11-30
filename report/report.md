@@ -615,7 +615,7 @@ models to predict live**. Its eight pages show the results and protocol, a data 
 any series (the forecasts the models made for the test days, next to what actually happened) with adjustable costs
 $c_u$ and $c_o$ (the safety margin is re-fitted live on validation), the model benchmark, a **what-if simulator**
 (change a planned price, discount or holiday and the model re-predicts), the **stocking plan for the next 14 days**,
-the three analyses, and the rules of the protocol. Section 14 describes every page and its controls.
+the three analyses, and the rules of the protocol. Four pages (data explorer, forecast & stock, what-if simulator, next-14-days plan) take their input either one at a time or in **batch**, as an uploaded CSV file with a downloadable template: invalid rows are reported and skipped, and every result can be downloaded as a CSV file. Section 14 describes every page and its controls.
 
 ![The forecast & stock page: actual sales (black), forecasts of two models, and the stock decision $q$ (dashed) for one series, with the chosen costs and policy.](figures/ui_forecast_stock_report.png){width=88%}
 
@@ -738,13 +738,21 @@ results and models; nothing is retrained. Its eight pages (left sidebar):
 | Page | What it shows | Controls |
 |----------------------|--------------------------------------------------|------------------------------------------|
 | **Overview** | headline numbers (best model's test WAPE and NSC vs the baseline), the hold-out protocol, a diagram of the pipeline, test WAPE of all models with confidence intervals | — |
-| **Data explorer** | for one series: status, listed days, sales, price and discount over time with the validation and test windows shaded; tabs with the EDA figures, the column audit, the catalogue of the 117 features and the cleaning log | warehouse, category, product |
-| **Forecast & stock** | the test-window backtest: actual sales, forecasts of up to 4 models, the stock $q$; WAPE, bias, NSC and fill rate for this series and for all evaluated series | series; models shown; model used for $q$; costs $c_u$, $c_o$; policy P0 ($q=\hat y$), P1 (one safety margin) or P1s (margin per category). The margin is re-fitted live on validation for the chosen costs |
+| **Data explorer** | for one series: status, listed days, sales, price and discount over time with the validation and test windows shaded; tabs with the EDA figures, the column audit, the catalogue of the 117 features and the cleaning log | warehouse, category, product; or batch: a CSV of series ids → a summary of every series and their daily history (CSV) |
+| **Forecast & stock** | the test-window backtest: actual sales, forecasts of up to 4 models, the stock $q$; WAPE, bias, NSC and fill rate for this series and for all evaluated series | series; models shown; model used for $q$; costs $c_u$, $c_o$; policy P0 ($q=\hat y$), P1 (one safety margin) or P1s (margin per category). The margin is re-fitted live on validation for the chosen costs; or batch: a CSV of series ids → WAPE, bias, NSC, fill rate per series and all their test-window forecasts and stock (CSV) |
 | **Model benchmark** | the full results table, validation vs test WAPE, NSC for every cost ratio, every configuration tried in tuning | — |
-| **What-if simulator** | a live prediction by a saved model for one series and day (test window or the 14 days after the data ends), the forecast before and after the change, the resulting stock, and curves of predicted demand against price and discount | model, day, price change (%), discount (%), discount type, public holiday on day $t$, shops closed on day $t+1$, costs |
-| **Next-14-days plan** | the stocking plan for 2024-06-03 to 2024-06-16 (the days that can be decided at the end of the data), per warehouse, as a chart and a table; downloadable as CSV | warehouse, category, model, policy, costs |
+| **What-if simulator** | a live prediction by a saved model for one series and day (test window or the 14 days after the data ends), the forecast before and after the change, the resulting stock, and curves of predicted demand against price and discount | model, day, price change (%), discount (%), discount type, public holiday on day $t$, shops closed on day $t+1$, costs; or batch: a CSV with one scenario per row (series id, date, optional changes) → original and what-if forecast and stock for every row (CSV) |
+| **Next-14-days plan** | the stocking plan for 2024-06-03 to 2024-06-16 (the days that can be decided at the end of the data), per warehouse, as a chart and a table; downloadable as CSV | warehouse, category, model, policy, costs; or batch: a CSV of series ids → the plan for exactly those series |
 | **Analyses A · C · E** | tabs with the ablation results, the efficiency results and the error analysis (WAPE per segment, K-means clusters) | segment and models in the error tab |
 | **Methods & rules** | the 14-day rule, the protocol, the metric definitions, the leakage-test output and the column audit | — |
+
+**Batch input files.** On each of the four pages, choose *Batch (upload a CSV file)* above the controls. Every file
+needs a column `id` (the series id shown in every series label, e.g. *Roll_11 @ Brno_1 (id 1032)*); the what-if file
+also needs `date` (YYYY-MM-DD, a day of the test window or of the 14 days after the data ends) and may contain
+`price_change_pct` ($-50$ to 50), `discount_pct` (0 to 70), `discount_type` (0 to 6), `holiday` and
+`closed_next_day` (1/0) — an empty cell keeps the original plan, the same ranges as the single-input sliders. At most
+5,000 rows per file; a template with real examples can be downloaded on each page. Rows with an unknown id, a series
+without data in the requested window, a wrong date or an out-of-range value are listed with the reason and skipped.
 
 ## Quick checks
 

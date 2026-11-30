@@ -30,7 +30,7 @@ def main():
         time.sleep(6)
         with sync_playwright() as p:
             b = p.chromium.launch()
-            page = b.new_page(viewport={"width": 1500, "height": 1000})
+            page = b.new_page(viewport={"width": 1500, "height": 1100})
             for path, name in PAGES:
                 page.goto(f"http://localhost:{PORT}/{path}", timeout=120_000)
                 page.wait_for_selector("[data-testid='stAppViewContainer']", timeout=120_000)

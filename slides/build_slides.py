@@ -226,8 +226,10 @@ def main():
 
     s = d.slide("The user interface (Streamlit, integrated with the trained models)")
     shots = ["ui_overview.png", "ui_forecast_stock.png", "ui_whatif.png", "ui_plan.png"]
-    for i, sh in enumerate(shots):
-        d.image(s, UI / sh, 0.4 + (i % 2) * 6.4, 1.3 + (i // 2) * 2.95, w=6.2)
+    for i, sh in enumerate(shots):          # 2 x 2 grid, fixed height so the pictures never overlap
+        d.image(s, UI / sh, 2.0 + (i % 2) * 5.5, 1.2 + (i // 2) * 2.85, h=2.75)
+    d.bullets(s, ["Four pages also take batch input: upload a CSV file (template provided); every result can be "
+                  "downloaded as CSV"], y=6.85, h=0.4, size=14)
 
     s = d.slide("Conclusions, limitations, next steps")
     d.bullets(s, [f"Boosting wins: {best['model']} test WAPE {best['test_WAPE']:.3f} vs seasonal baseline "

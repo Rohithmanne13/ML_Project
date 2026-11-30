@@ -45,7 +45,7 @@ def crop_ui_screenshot() -> None:
     src, dst = HERE / "figures" / "ui_forecast_stock.png", HERE / "figures" / "ui_forecast_stock_report.png"
     if src.exists():
         from PIL import Image
-        Image.open(src).crop((360, 180, 1460, 990)).save(dst)
+        Image.open(src).crop((360, 180, 1460, 1090)).save(dst)
 
 
 def write_tex() -> None:

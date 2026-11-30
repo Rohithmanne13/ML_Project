@@ -186,6 +186,121 @@ def series_picker(key, only=None, default_label=None):
     return ser[ser["label"] == lab].iloc[0]
 
 
+# =========================================================================== batch input (CSV upload)
+BATCH = "Batch (upload a CSV file)"
+MAX_BATCH_ROWS = 5000
+TRUE_WORDS, FALSE_WORDS = {"1", "true", "yes", "y"}, {"0", "false", "no", "n"}
+
+
+def input_mode(key: str) -> bool:
+    """Radio button at the top of a page; True when the user chose batch input."""
+    return st.radio("Input", ["Single (pick below)", BATCH], horizontal=True, key=f"mode{key}") == BATCH
+
+
+def read_upload(key: str, required: list[str], optional: list[str], template: pd.DataFrame, what: str):
+    """File uploader + template download.  Returns the uploaded table (column names lower-cased and stripped), or
+    None when nothing valid was uploaded; every problem is shown to the user instead of raising an error."""
+    st.markdown(f"**Batch input** — one row per {what}. Required column(s): "
+                + ", ".join(f"`{c}`" for c in required)
+                + ("; optional: " + ", ".join(f"`{c}`" for c in optional) if optional else "")
+                + f". At most {MAX_BATCH_ROWS:,} rows. Series ids are shown in every series label, e.g. "
+                  "*Roll_11 @ Brno_1 (id 1032)*.")
+    c1, c2 = st.columns([3, 1])
+    up = c1.file_uploader("CSV file", type=["csv"], key=f"up{key}")
+    c2.download_button("Download a template CSV", template.to_csv(index=False).encode(), mime="text/csv",
+                       file_name=f"template_{key}.csv", key=f"tpl{key}", use_container_width=True)
+    if up is None:
+        return None
+    try:
+        df = pd.read_csv(up, dtype=str, keep_default_na=False)
+    except Exception as e:                      # not a CSV, wrong encoding, ...
+        st.error(f"The file could not be read as a CSV table: {e}")
+        return None
+    df.columns = [str(c).strip().lower() for c in df.columns]
+    df = df.apply(lambda col: col.str.strip())
+    missing = [c for c in required if c not in df.columns]
+    if missing:
+        st.error("Missing required column(s): " + ", ".join(missing) + ". Found: " + ", ".join(df.columns) + ".")
+        return None
+    df = df[~(df[required] == "").all(axis=1)].reset_index(drop=True)          # ignore empty lines
+    if df.empty:
+        st.error("The file has no data rows.")
+        return None
+    if len(df) > MAX_BATCH_ROWS:
+        st.error(f"The file has {len(df):,} rows; at most {MAX_BATCH_ROWS:,} are allowed.")
+        return None
+    return df
+
+
+def resolve_ids(ids: pd.Series, allowed: set[int] | None = None, reason: str = "") -> tuple[pd.DataFrame, list[str]]:
+    """Map uploaded series ids to the app's series table.  Returns (matched rows in upload order, problems)."""
+    ser = series_table().assign(id=lambda d: d["id"].astype(str))
+    by_id = ser.set_index("id")
+    rows, problems, seen = [], [], set()
+    for i, raw in enumerate(ids.astype(str), start=2):                 # row 1 of the file is the header
+        key = raw.strip()
+        if key.endswith(".0"):                                        # 1032.0 written by spreadsheet programs
+            key = key[:-2]
+        if key == "":
+            problems.append(f"row {i}: empty id")
+        elif key not in by_id.index:
+            problems.append(f"row {i}: id {raw!r} is not one of the {len(ser)} series of the project subset")
+        elif allowed is not None and int(by_id.loc[key, "sid"]) not in allowed:
+            problems.append(f"row {i}: id {key} ({by_id.loc[key, 'label']}) {reason} "
+                            f"[status: {by_id.loc[key, 'status']}]")
+        elif key in seen:
+            problems.append(f"row {i}: id {key} is listed twice; used once")
+        else:
+            seen.add(key)
+            rows.append(by_id.loc[key])
+    matched = pd.DataFrame(rows).reset_index(names="id") if rows else ser.iloc[0:0]
+    return matched, problems
+
+
+def show_problems(problems: list[str], n_ok: int, what: str) -> None:
+    if problems:
+        with st.expander(f"⚠️ {len(problems)} row(s) skipped — click to see why", expanded=n_ok == 0):
+            st.markdown("\n".join(f"- {p}" for p in problems[:200]))
+            if len(problems) > 200:
+                st.markdown(f"- … and {len(problems) - 200} more")
+    if n_ok:
+        st.success(f"{n_ok:,} {what if n_ok != 1 else {'scenarios': 'scenario'}.get(what, what)} used from the file.")
+
+
+def parse_flag(v: str):
+    """'' -> None (keep the plan); 1/0, true/false, yes/no -> bool; anything else -> ValueError."""
+    v = str(v).strip().lower()
+    if v == "":
+        return None
+    if v in TRUE_WORDS:
+        return True
+    if v in FALSE_WORDS:
+        return False
+    raise ValueError(f"{v!r} is not 1/0, true/false or yes/no")
+
+
+def parse_number(v: str, lo: float, hi: float, integer: bool = False):
+    """'' -> None (keep the plan); otherwise a number within [lo, hi] (the ranges of the single-input sliders)."""
+    v = str(v).strip().rstrip("%")
+    if v == "":
+        return None
+    x = float(v)
+    if not np.isfinite(x) or x < lo or x > hi:
+        raise ValueError(f"{v} is outside the allowed range {lo:g} to {hi:g}")
+    if integer:
+        if x != int(x):
+            raise ValueError(f"{v} is not a whole number")
+        return int(x)
+    return x
+
+
+def example_ids(n: int, only=None) -> list[str]:
+    ser = series_table()
+    if only is not None:
+        ser = ser[ser["sid"].isin(only)]
+    return ser.sort_values("dev_mean_sales", ascending=False)["id"].astype(str).head(n).tolist()
+
+
 # =========================================================================== pages
 def page_overview():
     st.title("📦 How many should we stock?")
@@ -252,6 +367,9 @@ def page_data():
     if not ready():
         return
     p = jload("protocol.json")["protocol"]
+    if input_mode("data"):
+        data_batch()
+        return
     row = series_picker("data")
     h = history(int(row["sid"]))
     c = st.columns(6)
@@ -301,6 +419,42 @@ def page_data():
         st.json(jload("cleaning_log.json"))
 
 
+def data_batch():
+    """Data explorer, batch: a summary of every uploaded series + their full daily history as one CSV."""
+    tpl = pd.DataFrame({"id": example_ids(3)})
+    up = read_upload("data", ["id"], [], tpl, "series")
+    if up is None:
+        return
+    found, problems = resolve_ids(up["id"])
+    show_problems(problems, len(found), "series")
+    if found.empty:
+        return
+    summary = found[["id", "name", "warehouse", "L1_category_name_en", "L2_category_name_en", "status",
+                     "n_valid_days", "dev_mean_sales", "first_date", "last_date"]].rename(columns={
+        "L1_category_name_en": "L1 category", "L2_category_name_en": "L2 category", "n_valid_days": "listed days",
+        "dev_mean_sales": "mean daily sales (development)", "first_date": "first day", "last_date": "last day"})
+    st.dataframe(summary.style.format({"mean daily sales (development)": "{:.1f}"}), use_container_width=True,
+                 hide_index=True)
+    hist = pq.read_table(APP / "history.parquet", pre_buffer=False,
+                         filters=[("sid", "in", found["sid"].astype(int).tolist())]).to_pandas()
+    hist = hist.merge(found[["sid", "id", "name", "warehouse"]], on="sid").drop(columns="sid")
+    hist = hist[["id", "name", "warehouse"] + [c for c in hist.columns if c not in ("id", "name", "warehouse")]]
+    hist = hist.sort_values(["id", C.DATE])
+    c1, c2 = st.columns(2)
+    c1.download_button("Download the summary (CSV)", summary.to_csv(index=False).encode(),
+                       file_name="series_summary.csv", mime="text/csv")
+    c2.download_button(f"Download the daily history of these series ({len(hist):,} rows, CSV)",
+                       hist.to_csv(index=False).encode(), file_name="series_history.csv", mime="text/csv")
+    tot = hist.groupby(C.DATE)[C.TARGET].sum(min_count=1).reset_index()
+    tot[C.DATE] = pd.to_datetime(tot[C.DATE])
+    fig = go.Figure()
+    fig.add_scatter(x=tot[C.DATE], y=tot[C.TARGET], mode="lines", line=dict(color=CAT[0], width=1.3),
+                    name="units sold")
+    shade(fig, jload("protocol.json")["protocol"])
+    st.plotly_chart(plot_layout(fig, f"Total units sold per day of the {len(found)} uploaded series", ytitle="units"),
+                    use_container_width=True)
+
+
 def page_forecast():
     st.title("📈 Forecast & stock: test-window backtest")
     st.caption("Every forecast below was produced once, by models refitted on development data; the decision for "
@@ -311,7 +465,8 @@ def page_forecast():
     p = jload("protocol.json")["protocol"]
     models = models_available()
     evaluated = tp.loc[tp["eval"], "sid"].unique()
-    row = series_picker("fc", only=evaluated)
+    batch = input_mode("fc")
+    row = None if batch else series_picker("fc", only=evaluated)
     c1, c2 = st.columns([2, 1])
     sel = c1.multiselect("Models to show (max 4)", models, default=[models[0], "Seasonal mean (same weekday)"],
                          max_selections=4)
@@ -320,6 +475,9 @@ def page_forecast():
     policy = st.radio("Stocking policy", POLICIES, index=1, horizontal=True)
     q_all, desc = stock_q(tp, stock_model, policy, cu, co)
     tp = tp.assign(q=q_all)
+    if batch:
+        forecast_batch(tp, set(int(s) for s in evaluated), sel, stock_model, policy, desc, cu, co)
+        return
     d = tp[tp["sid"] == row["sid"]].sort_values(C.DATE)
     h = history(int(row["sid"]))
     h = h[h[C.DATE] >= pd.Timestamp(p["test_start"]) - pd.Timedelta(days=56)]
@@ -358,6 +516,50 @@ def page_forecast():
                 f"{(a['overstock_rate'] - b['overstock_rate']) * 100:+.1f} pp", delta_color="inverse")
     k[4].metric("Units short / units over", f"{np.clip(ev['y'] - ev['q'], 0, None).sum() / 1e6:.2f}M / "
                                             f"{np.clip(ev['q'] - ev['y'], 0, None).sum() / 1e6:.2f}M")
+
+
+def forecast_batch(tp, evaluated: set[int], sel, stock_model, policy, desc, cu, co):
+    """Forecast & stock, batch: test-window results for every uploaded series + all their rows as one CSV."""
+    tpl = pd.DataFrame({"id": example_ids(3, only=evaluated)})
+    up = read_upload("fc", ["id"], [], tpl, "series")
+    if up is None:
+        return
+    found, problems = resolve_ids(up["id"], evaluated, "has no evaluated test-window rows, so there is nothing "
+                                                       "to backtest")
+    show_problems(problems, len(found), "series")
+    if found.empty:
+        return
+    d = tp[tp["sid"].isin(found["sid"].astype(int))]
+    rows = []
+    for _, s in found.iterrows():
+        de = d[(d["sid"] == int(s["sid"])) & d["eval"]]
+        fm = forecast_metrics(de["y"], de[stock_model])
+        sm, s0 = stocking_metrics(de["y"], de["q"], cu, co), stocking_metrics(de["y"], de[stock_model], cu, co)
+        rows.append({"id": s["id"], "series": s["label"], "test days": len(de), f"WAPE ({stock_model})": fm["WAPE"],
+                     "bias": fm["Bias"], "NSC q = ŷ": s0["NSC"], "NSC chosen policy": sm["NSC"],
+                     "fill rate": sm["fill_rate"], "overstock": sm["overstock_rate"]})
+    res = pd.DataFrame(rows)
+    ev = d[d["eval"]]
+    a, b = stocking_metrics(ev["y"], ev["q"], cu, co), stocking_metrics(ev["y"], ev[stock_model], cu, co)
+    k = st.columns(4)
+    k[0].metric(f"WAPE of {stock_model}, uploaded series", f"{forecast_metrics(ev['y'], ev[stock_model])['WAPE']:.3f}")
+    k[1].metric("NSC (chosen policy)", f"{a['NSC']:.4f}", f"{(a['NSC'] / b['NSC'] - 1) * 100:+.1f}% vs q = ŷ",
+                delta_color="inverse")
+    k[2].metric("Fill rate", f"{a['fill_rate']:.1%}")
+    k[3].metric("Overstock (unsold / demand)", f"{a['overstock_rate']:.1%}")
+    st.caption(f"Stocking decision: {stock_model}, {policy.split()[0]} ({desc}), c_u = {cu:g}, c_o = {co:g}.")
+    st.dataframe(res.style.format({f"WAPE ({stock_model})": "{:.3f}", "bias": "{:+.3f}", "NSC q = ŷ": "{:.3f}",
+                                   "NSC chosen policy": "{:.3f}", "fill rate": "{:.1%}", "overstock": "{:.1%}"}),
+                 use_container_width=True, hide_index=True)
+    models = list(dict.fromkeys(sel + [stock_model]))
+    out = d[[C.DATE, "id", "name", "warehouse", "eval", "y"] + models + ["q"]].rename(
+        columns={"y": "actual_units", "q": f"q_stock ({stock_model}, {policy.split()[0]})", "eval": "evaluated_row",
+                 **{m: f"y_hat ({m})" for m in models}}).sort_values(["id", C.DATE])
+    c1, c2 = st.columns(2)
+    c1.download_button("Download the per-series results (CSV)", res.to_csv(index=False).encode(),
+                       file_name="backtest_per_series.csv", mime="text/csv")
+    c2.download_button(f"Download every test-window row of these series ({len(out):,} rows, CSV)",
+                       out.to_csv(index=False).encode(), file_name="backtest_rows.csv", mime="text/csv")
 
 
 def page_leaderboard():
@@ -438,8 +640,10 @@ def page_whatif():
         return
     from src.dataset import all_features
     feats = all_features()
-    ser = series_table()
     fp = future_preds()
+    if input_mode("wi"):
+        whatif_batch(feats, set(int(s) for s in fp["sid"].unique()))
+        return
     row = series_picker("wi", only=fp["sid"].unique())
     F = app_features(int(row["sid"]))
     c1, c2 = st.columns([1, 1])
@@ -492,6 +696,107 @@ def page_whatif():
                "relies mostly on recent sales for this product.")
 
 
+WHATIF_COLUMNS = ["price_change_pct", "discount_pct", "discount_type", "holiday", "closed_next_day"]
+
+
+def whatif_batch(feats: list[str], allowed: set[int]):
+    """What-if simulator, batch: one scenario per row (series id, day, optional changes to the planned inputs);
+    the trained model re-predicts every scenario.  Empty optional cells keep the original plan."""
+    c1, c2 = st.columns([1, 2])
+    model_name = c1.selectbox("Model", WHATIF_MODELS, index=0, key="wib_model")
+    c2.markdown("Optional columns (leave a cell empty to keep the original plan): `price_change_pct` −50…50, "
+                "`discount_pct` 0…70, `discount_type` 0…6 (default 0), `holiday` and `closed_next_day` 1/0 "
+                "(or true/false). `date` is a day of the test window (2024-01-15 … 2024-06-02) or of the 14 days "
+                "after the data ends (2024-06-03 … 2024-06-16), written YYYY-MM-DD.")
+    cu, co = cost_controls("wib")
+    ex = example_ids(2, only=allowed)
+    tpl = pd.DataFrame({"id": [ex[0], ex[0], ex[1], ex[1]], "date": ["2024-05-10", "2024-05-10", "2024-06-05", "2024-06-05"],
+                        "price_change_pct": ["", "-10", "", "5"], "discount_pct": ["", "20", "", ""],
+                        "discount_type": ["", "1", "", ""], "holiday": ["", "", "", "1"], "closed_next_day": ["", "", "", ""]})
+    up = read_upload("wib", ["id", "date"], WHATIF_COLUMNS, tpl, "scenario")
+    if up is None:
+        return
+    for c in WHATIF_COLUMNS:
+        if c not in up.columns:
+            up[c] = ""
+    ser = series_table().assign(id=lambda d: d["id"].astype(str)).set_index("id")
+    problems, base_rows, edit_rows, info = [], [], [], []
+    for i, r in up.iterrows():
+        line = i + 2
+        key = r["id"][:-2] if r["id"].endswith(".0") else r["id"]
+        if key not in ser.index:
+            problems.append(f"row {line}: id {r['id']!r} is not one of the {len(ser)} series of the project subset")
+            continue
+        s = ser.loc[key]
+        if int(s["sid"]) not in allowed:
+            problems.append(f"row {line}: id {key} ({s['label']}) has no rows in the test window or the next 14 days "
+                            f"[status: {s['status']}]")
+            continue
+        day = pd.to_datetime(r["date"], errors="coerce", format="%Y-%m-%d")
+        if pd.isna(day):
+            problems.append(f"row {line}: date {r['date']!r} is not a date written YYYY-MM-DD")
+            continue
+        F = app_features(int(s["sid"]))
+        base = F[F[C.DATE] == day]
+        if base.empty:
+            problems.append(f"row {line}: id {key} has no row on {day.date()} (the product is not listed that day, or "
+                            "the day is outside 2024-01-15 … 2024-06-16)")
+            continue
+        try:
+            pm = parse_number(r["price_change_pct"], -50, 50)
+            dsc = parse_number(r["discount_pct"], 0, 70)
+            dtyp = parse_number(r["discount_type"], 0, 6, integer=True)
+            hol = parse_flag(r["holiday"])
+            cln = parse_flag(r["closed_next_day"])
+        except ValueError as e:
+            problems.append(f"row {line}: {e}")
+            continue
+        Xb = base[feats]
+        Xw = apply_whatif(Xb, None if pm is None else 1 + pm / 100, None if dsc is None else dsc / 100,
+                          0 if dtyp is None else dtyp, hol, cln)
+        base_rows.append(Xb)
+        edit_rows.append(Xw)
+        b = base.iloc[0]
+        info.append({"row": line, "id": key, "series": s["label"], "date": day.date(),
+                     "window": "next 14 days" if bool(b["is_future"]) else "test window",
+                     "planned price": float(b["price"]), "planned discount": float(b["max_discount"]),
+                     "price change %": pm, "discount %": dsc, "discount type": dtyp, "holiday": hol,
+                     "closed next day": cln, "scale": float(b["scale"]),
+                     "actual units": None if bool(b["is_future"]) else float(b["y"])})
+    show_problems(problems, len(info), "scenarios")
+    if not info:
+        return
+    model = load_model(slug(model_name))
+    res = pd.DataFrame(info)
+    scale = res["scale"].to_numpy(np.float64)
+    y0 = model.predict(pd.concat(base_rows)[feats].to_numpy(np.float32), scale)
+    y1 = model.predict(pd.concat(edit_rows)[feats].to_numpy(np.float32), scale)
+    m, _ = multipliers(model_name, cu, co)
+    qcol = f"q = {m:.3f} × y_hat what-if"
+    res = res.drop(columns="scale").assign(**{
+        "y_hat original plan": np.round(y0, 2), "y_hat what-if": np.round(y1, 2),
+        "change %": np.round(np.where(y0 > 0, (y1 / np.where(y0 > 0, y0, 1) - 1) * 100, 0.0), 1),
+        qcol: np.round(m * y1, 2)})
+    # readable: an empty cell means "kept the original plan"
+    res["actual units"] = pd.to_numeric(res["actual units"], errors="coerce")
+    res["price change %"] = res["price change %"].map(lambda v: "" if v is None or pd.isna(v) else f"{v:+g}")
+    res["discount %"] = res["discount %"].map(lambda v: "" if v is None or pd.isna(v) else f"{v:g}")
+    res["discount type"] = res["discount type"].map(lambda v: "" if v is None or pd.isna(v) else str(int(v)))
+    for c in ("holiday", "closed next day"):
+        res[c] = res[c].map(lambda v: "" if v is None or (not isinstance(v, bool) and pd.isna(v)) else ("yes" if v else "no"))
+    res = res[["row", "id", "series", "date", "window", "y_hat original plan", "y_hat what-if", "change %", qcol,
+               "actual units", "planned price", "planned discount", "price change %", "discount %", "discount type",
+               "holiday", "closed next day"]]
+    st.caption(f"Model: {model_name}. Stock q uses the safety margin m = {m:.3f} chosen on validation for "
+               f"c_u = {cu:g}, c_o = {co:g}. Outcome-like inputs (sales, orders, availability up to t−14) are unchanged.")
+    st.dataframe(res.style.format({"planned price": "{:.2f}", "planned discount": "{:.0%}", "y_hat original plan": "{:.2f}",
+                                   "y_hat what-if": "{:.2f}", "change %": "{:+.1f}", qcol: "{:.2f}",
+                                   "actual units": "{:.2f}"}, na_rep=""),
+                 use_container_width=True, hide_index=True)
+    st.download_button(f"Download the predictions ({len(res):,} scenarios, CSV)", res.to_csv(index=False).encode(),
+                       file_name=f"whatif_{slug(model_name)}.csv", mime="text/csv")
+
+
 def page_plan():
     st.title("🗓️ Next-14-days stocking plan")
     st.caption("The data ends on 2024-06-02. Under the 14-day rule, decisions for 2024-06-03 … 2024-06-16 can be made "
@@ -502,17 +807,34 @@ def page_plan():
         return
     fp = future_preds()
     models = [m for m in models_available() if m in fp.columns]
+    batch = input_mode("plan")
     c1, c2, c3 = st.columns(3)
-    wh = c1.selectbox("Warehouse", sorted(fp["warehouse"].unique()))
-    l1 = c2.selectbox("L1 category", ["All"] + sorted(fp["L1"].unique()))
-    model = c3.selectbox("Model", models, index=0)
+    if batch:
+        model = c1.selectbox("Model", models, index=0)
+    else:
+        wh = c1.selectbox("Warehouse", sorted(fp["warehouse"].unique()))
+        l1 = c2.selectbox("L1 category", ["All"] + sorted(fp["L1"].unique()))
+        model = c3.selectbox("Model", models, index=0)
     cu, co = cost_controls("plan")
     policy = st.radio("Stocking policy", POLICIES, index=1, horizontal=True, key="polplan")
-    d = fp[fp["warehouse"] == wh]
-    if l1 != "All":
-        d = d[d["L1"] == l1]
+    if batch:
+        allowed = set(int(s) for s in fp["sid"].unique())
+        up = read_upload("plan", ["id"], [], pd.DataFrame({"id": example_ids(3, only=allowed)}), "series")
+        if up is None:
+            return
+        found, problems = resolve_ids(up["id"], allowed, "is not listed on the last day of the data, so it has no "
+                                                         "14-day plan")
+        show_problems(problems, len(found), "series")
+        if found.empty:
+            return
+        d = fp[fp["sid"].isin(found["sid"].astype(int))]
+        wh = f"{len(found)} uploaded series"
+    else:
+        d = fp[fp["warehouse"] == wh]
+        if l1 != "All":
+            d = d[d["L1"] == l1]
     q, desc = stock_q(d, model, policy, cu, co)
-    out = d[[C.DATE, C.SERIES_ID, "name", "L1", "L2"]].assign(
+    out = d[[C.DATE, C.SERIES_ID, "name", "warehouse", "L1", "L2"]].assign(
         forecast_units=d[model].round(2).to_numpy(), stock_units=np.round(q, 2))
     tot = out.groupby(C.DATE)[["forecast_units", "stock_units"]].sum().reset_index()
     f = go.Figure()
@@ -523,7 +845,7 @@ def page_plan():
     st.dataframe(out.sort_values([C.DATE, "stock_units"], ascending=[True, False]), use_container_width=True,
                  hide_index=True, height=420)
     st.download_button("Download stocking plan (CSV)", out.to_csv(index=False).encode(),
-                       file_name=f"stocking_plan_{wh}_{model.replace(' ', '_')}.csv", mime="text/csv")
+                       file_name=f"stocking_plan_{wh}_{model}.csv".replace(" ", "_"), mime="text/csv")
 
 
 def page_analyses():
